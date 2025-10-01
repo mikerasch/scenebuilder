@@ -224,4 +224,5 @@ module com.gluonhq.scenebuilder.kit {
     exports com.oracle.javafx.scenebuilder.kit.util.control.paintpicker.rotator;
     exports com.oracle.javafx.scenebuilder.kit.util.control.paintpicker.slider;
     exports com.oracle.javafx.scenebuilder.kit.util.eventnames;
+  exports com.oracle.javafx.scenebuilder.kit.library.plugins;
 }

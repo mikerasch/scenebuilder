@@ -34,17 +34,20 @@ package com.oracle.javafx.scenebuilder.app;
 
 import com.oracle.javafx.scenebuilder.app.util.MessageBox;
 import com.oracle.javafx.scenebuilder.kit.editor.EditorPlatform;
-import static com.oracle.javafx.scenebuilder.kit.editor.EditorPlatform.IS_LINUX;
-import static com.oracle.javafx.scenebuilder.kit.editor.EditorPlatform.IS_MAC;
-import static com.oracle.javafx.scenebuilder.kit.editor.EditorPlatform.IS_WINDOWS;
+
+import javafx.application.Application;
+import javafx.application.Platform;
+
 import java.io.IOException;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
-import javafx.application.Application;
-import javafx.application.Platform;
+
+import static com.oracle.javafx.scenebuilder.kit.editor.EditorPlatform.IS_LINUX;
+import static com.oracle.javafx.scenebuilder.kit.editor.EditorPlatform.IS_MAC;
+import static com.oracle.javafx.scenebuilder.kit.editor.EditorPlatform.IS_WINDOWS;
 
 /**
  *
@@ -53,6 +56,7 @@ public class AppPlatform {
     
     private static String applicationDataFolder;
     private static String userLibraryFolder;
+    private static String userPluginFolder;
     private static String messageBoxFolder;
     private static String logsFolder;
     private static MessageBox<MessageBoxMessage> messageBox;
@@ -93,6 +97,13 @@ public class AppPlatform {
         }
         
         return userLibraryFolder;
+    }
+
+    public static synchronized String getUserPluginFolder() {
+        if (userPluginFolder == null) {
+            userPluginFolder = getApplicationDataFolder() + "/Plugins";
+        }
+        return userPluginFolder;
     }
 
     /**
